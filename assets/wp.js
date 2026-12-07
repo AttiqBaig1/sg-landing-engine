@@ -60,13 +60,14 @@
 
   async function buildContent(params, pageUrl) {
     const P = window.SGPage.build(new URLSearchParams(params), pageUrl);
-    const v = 'v=7';
+    const v = 'v=8';
     const esc = t => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
     const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(P.ld))));
     const head = `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="${GH}assets/wp.css?${v}">`;
     const tail = `<script src="${GH}assets/lucide.min.js"><\/script><script src="${GH}assets/wp-run.js?${v}"><\/script>`;
     let html = P.html.replace(/\[/g, '&#91;').replace(/\]/g, '&#93;');
-    const body = `<div id="sgl-root" class="sgl-site" style="--a:${P.accent}" data-name="${esc(P.name)}" data-wa="${esc(P.waNum)}" data-ld="${b64}">${head}${html}${tail}</div>`;
+    /* brandgreaters.online (and other sites set up for the USA engine) render pages only when the content sits in this wrapper. */
+    const body = `<div id="lp-engine-root" class="lp-engine-site"><div id="sgl-root" class="sgl-site" style="--a:${P.accent}" data-name="${esc(P.name)}" data-wa="${esc(P.waNum)}" data-ld="${b64}">${head}${html}${tail}</div></div>`;
     return { title: P.name, desc: P.desc, content: `<!-- wp:html -->\n${body}\n<!-- /wp:html -->` };
   }
 
