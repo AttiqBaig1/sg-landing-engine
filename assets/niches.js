@@ -3,7 +3,7 @@ window.SG_TOWNS = ['Ang Mo Kio', 'Bedok', 'Bishan', 'Bukit Batok', 'Bukit Merah'
 
 window.SG_NICHES = {
   plumbing: {
-    label: 'Plumbing', trade: 'Plumber', icon: 'droplets', accent: '#0a7cff', emergency: true,
+    label: 'Plumbing', trade: 'Plumber', kw: 'Plumber', icon: 'droplets', accent: '#0a7cff', emergency: true,
     headline: 'Leaks, choked pipes and water heaters fixed today',
     sub: 'Fast, tidy plumbing for HDB flats, condos and landed homes. We quote before we start, so there are no surprises.',
     photos: ['1676210134190-3f2c0d5cf58d', '1635221798248-8a3452ad07cd', '1676210134188-4c05dd172f89', '1673870861507-d72aa6855d89', '1781801298323-5c48a9a02c80', '1607472586893-edb57bdc0e39'],
@@ -24,7 +24,7 @@ window.SG_NICHES = {
     ],
   },
   renovation: {
-    label: 'Renovation', trade: 'Renovation contractor', icon: 'house', accent: '#c2410c', emergency: false,
+    label: 'Renovation', trade: 'Renovation Contractor', kw: 'Renovation', icon: 'house', accent: '#c2410c', emergency: false,
     headline: 'Renovations that finish on time and on budget',
     sub: 'HDB, condo and landed renovations planned with you, built by our own team, with a clear quote and timeline from day one.',
     photos: ['1554995207-c18c203602cb', '1505798577917-a65157d3320a', '1786053538161-501fbdd89629', '1502005097973-6a7082348e28', '1600489000022-c2086d79f9d4', '1725257928373-dc6d2ac7b145'],
@@ -45,7 +45,7 @@ window.SG_NICHES = {
     ],
   },
   aircon: {
-    label: 'Aircon', trade: 'Aircon specialist', icon: 'snowflake', accent: '#0891b2', emergency: false,
+    label: 'Aircon', trade: 'Aircon Specialist', kw: 'Aircon Servicing', icon: 'snowflake', accent: '#0891b2', emergency: false,
     headline: 'Cold air again, from servicing to new installs',
     sub: 'Aircon servicing, chemical wash, gas top-up and installation for every brand. Book a slot today and stay cool tonight.',
     photos: ['1792799888905-8696bd32a11a', '1650805180940-0b35c975aedc', '1591357167522-61d54313c8a4', '1715251961902-3601c9152f4b', '1776860150250-757406c52438', '1642749776312-aa42ce20c9f5'],
@@ -66,7 +66,7 @@ window.SG_NICHES = {
     ],
   },
   carpentry: {
-    label: 'Carpentry', trade: 'Carpenter', icon: 'hammer', accent: '#a16207', emergency: false,
+    label: 'Carpentry', trade: 'Carpenter', kw: 'Carpenter', icon: 'hammer', accent: '#a16207', emergency: false,
     headline: 'Custom carpentry made to fit your home',
     sub: 'Wardrobes, kitchen cabinets, TV consoles and storage built to measure in your choice of laminate and finish.',
     photos: ['1649361811423-a55616f7ab11', '1659930087003-2d64e33181f7', '1626081063434-79a2169791b1', '1672137233327-37b0c1049e77', '1608613304899-ea8098577e38', '1772442198624-4fc4d7281e89'],
@@ -87,7 +87,7 @@ window.SG_NICHES = {
     ],
   },
   electrical: {
-    label: 'Electrical', trade: 'Electrician', icon: 'zap', accent: '#ca8a04', emergency: true,
+    label: 'Electrical', trade: 'Electrician', kw: 'Electrician', icon: 'zap', accent: '#ca8a04', emergency: true,
     headline: 'Power trips and wiring fixed safely, today',
     sub: 'Electrical repairs, new points, lighting and DB box work for homes and offices. Clear quote before we start.',
     photos: ['1646640381839-02748ae8ddf0', '1621905251189-08b45d6a269e', '1780034766312-73825064806c', '1635335874521-7987db781153', '1553873002-785d775854c9', '1785682117028-6fcf2c0b515b'],
@@ -108,7 +108,7 @@ window.SG_NICHES = {
     ],
   },
   flooring: {
-    label: 'Flooring', trade: 'Flooring specialist', icon: 'layers', accent: '#9a3412', emergency: false,
+    label: 'Flooring', trade: 'Flooring Specialist', kw: 'Flooring', icon: 'layers', accent: '#9a3412', emergency: false,
     headline: 'Beautiful new floors laid in as little as one day',
     sub: 'Vinyl, SPC, parquet and tiles installed over your existing floor with minimal dust and a clean finish.',
     photos: ['1604039619887-415341e31b58', '1626551039948-ddd7e595fe06', '1598718544285-7180f670198b', '1769736438943-3c57cbd02c22', '1731185752376-a4cf3e8556fa', '1487266659293-c4762f375955'],
@@ -129,7 +129,7 @@ window.SG_NICHES = {
     ],
   },
   movers: {
-    label: 'Movers', trade: 'Moving company', icon: 'truck', accent: '#2563eb', emergency: false,
+    label: 'Movers', trade: 'Moving Company', kw: 'Movers', icon: 'truck', accent: '#2563eb', emergency: false,
     headline: 'Stress-free house moving across Singapore',
     sub: 'Packing, lifting, transport and set-up for HDB, condo and office moves, with careful handling of every item.',
     photos: ['1758523671071-4e3c43d055e6', '1758523671285-9ff3f4e0ff38', '1758523671826-d7f8217ffac3', '1714647211902-bb711d643a17', '1707407087163-7ab35bca9ffc', '1779517226273-bcf843b759b9'],
@@ -150,7 +150,7 @@ window.SG_NICHES = {
     ],
   },
   cleaning: {
-    label: 'Cleaning', trade: 'Cleaning service', icon: 'sparkles', accent: '#0d9488', emergency: false,
+    label: 'Cleaning', trade: 'Cleaning Company', kw: 'Home Cleaning', icon: 'sparkles', accent: '#0d9488', emergency: false,
     headline: 'A spotless home without lifting a finger',
     sub: 'Regular, deep, move-in and post-renovation cleaning by a trained team that brings its own supplies.',
     photos: ['1758273705438-2bb9e0eb21b7', '1581578731548-c64695cc6952', '1758272422155-d898efd14f81', '1781637590564-01c65dbf2039', '1758273238415-01ec03d9ef27', '1773579305267-8d75e0af5be4'],
@@ -171,7 +171,7 @@ window.SG_NICHES = {
     ],
   },
   landscaping: {
-    label: 'Landscaping', trade: 'Landscaping company', icon: 'trees', accent: '#15803d', emergency: false,
+    label: 'Landscaping', trade: 'Landscaper', kw: 'Landscaping', icon: 'trees', accent: '#15803d', emergency: false,
     headline: 'Gardens and outdoor spaces you will love coming home to',
     sub: 'Garden design, turfing, planting and regular maintenance for landed homes, condos and offices.',
     photos: ['1633330948542-0b3bdeefcdb3', '1700689807667-82630348b301', '1599685315640-9ceab2f58148', '1724556295135-ff92b9aa0a55', '1632161293871-cf2083474e34', '1622383563227-04401ab4e5ea'],
@@ -192,7 +192,7 @@ window.SG_NICHES = {
     ],
   },
   locksmith: {
-    label: 'Locksmith', trade: 'Locksmith', icon: 'key-round', accent: '#b45309', emergency: true,
+    label: 'Locksmith', trade: 'Locksmith', kw: 'Locksmith', icon: 'key-round', accent: '#b45309', emergency: true,
     headline: 'Locked out? We will get you back in, fast',
     sub: 'Door opening, lock change, digital locks and key duplication for homes, offices and shops across Singapore.',
     photos: ['1562259929-b4e1fd3aef09', '1677951570313-b0750351c461', '1734094151911-803ee718a921', '1601835895382-3d7854422c04', '1759452003649-552896c8ed63'],
@@ -213,7 +213,7 @@ window.SG_NICHES = {
     ],
   },
   appliance: {
-    label: 'Appliance Repair', trade: 'Appliance repair specialist', icon: 'washing-machine', accent: '#4f46e5', emergency: false,
+    label: 'Appliance Repair', trade: 'Appliance Technician', kw: 'Appliance Repair', icon: 'washing-machine', accent: '#4f46e5', emergency: false,
     headline: 'Washer, fridge or oven broken? Fixed at your home',
     sub: 'Same-week repairs for washing machines, dryers, fridges, ovens and hobs from all major brands.',
     photos: ['1562259929-b4e1fd3aef09', '1709477542162-dc1ca2ff1949', '1484154218962-a197022b5858', '1691729086731-a8f0b124986c', '1587785580224-ff32e30978de', '1764705637770-9fc400e090cb'],
@@ -234,7 +234,7 @@ window.SG_NICHES = {
     ],
   },
   curtains: {
-    label: 'Curtains & Blinds', trade: 'Curtains and blinds specialist', icon: 'blinds', accent: '#be185d', emergency: false,
+    label: 'Curtains & Blinds', trade: 'Curtain Specialist', kw: 'Curtains & Blinds', icon: 'blinds', accent: '#be185d', emergency: false,
     headline: 'Made-to-measure curtains and blinds for every room',
     sub: 'Day and night curtains, blackout, roller, Venetian and zebra blinds, measured and installed at your home.',
     photos: ['1616046386594-c152babc9e15', '1643949914872-317d6047f107', '1581541470376-f55e19a5718c', '1704040686510-b747ff423ebb', '1779894015350-c5486bf8f618', '1754611362309-71297e9f42fd'],
@@ -255,7 +255,7 @@ window.SG_NICHES = {
     ],
   },
   handyman: {
-    label: 'Handyman', trade: 'Handyman', icon: 'wrench', accent: '#ea580c', emergency: false,
+    label: 'Handyman', trade: 'Handyman', kw: 'Handyman', icon: 'wrench', accent: '#ea580c', emergency: false,
     headline: 'All those small jobs at home, done in one visit',
     sub: 'Drilling, mounting, assembly, small repairs and fixes for HDB, condo and landed homes.',
     photos: ['1505798577917-a65157d3320a', '1608109704808-62aadbc33a7d', '1780445392484-5fb7d5610708', '1426927308491-6380b6a9936f', '1645651964715-d200ce0939cc', '1772442198624-4fc4d7281e89'],
@@ -276,10 +276,10 @@ window.SG_NICHES = {
     ],
   },
   painting: {
-    label: 'Painting', trade: 'Painting contractor', icon: 'paint-roller', accent: '#7c3aed', emergency: false,
+    label: 'Painting', trade: 'House Painter', kw: 'House Painting', icon: 'paint-roller', accent: '#e11d48', emergency: false,
     headline: 'Fresh, flawless walls without the mess',
     sub: 'Interior and exterior painting for HDB, condo and landed homes, with furniture covered and floors protected.',
-    photos: ['1511822148790-e7b58ba14c72', '1554995207-c18c203602cb', '1786204697642-328c597b6f05', '1562259949-e8e7689d7828', '1622250544703-997d69d856e3', '1652829069862-87874e119527'],
+    photos: ['1751666526244-40239a251eae', '1600054648630-e10e710825f6', '1679018179962-06922435f6bc', '1616697412153-7ad8ac8aa5d9', '1564078516393-cf04bd966897', '1772563214602-3c6434766700'],
     services: [
       ['paint-roller', 'Whole home painting', 'Walls and ceilings painted for move-in, resale or a fresh look.', 600],
       ['palette', 'Feature walls', 'Accent colours and special finishes for living rooms and bedrooms.', 150],
@@ -297,7 +297,7 @@ window.SG_NICHES = {
     ],
   },
   cctv: {
-    label: 'CCTV', trade: 'CCTV and security specialist', icon: 'cctv', accent: '#1d4ed8', emergency: false,
+    label: 'CCTV', trade: 'CCTV Specialist', kw: 'CCTV Installation', icon: 'cctv', accent: '#1d4ed8', emergency: false,
     headline: 'See your home and shop from your phone, anytime',
     sub: 'CCTV, smart cameras, video doorbells and alarm systems supplied, installed and set up on your phone.',
     photos: ['1585206031650-9e9a7c87dcfe', '1549109926-58f039549485', '1528312635006-8ea0bc49ec63', '1643123182527-3bd30840e7ed', '1496368077930-c1e31b4e5b44', '1589935447067-5531094415d1'],
@@ -318,7 +318,7 @@ window.SG_NICHES = {
     ],
   },
   pest: {
-    label: 'Pest Control', trade: 'Pest control specialist', icon: 'bug', accent: '#16a34a', emergency: false,
+    label: 'Pest Control', trade: 'Pest Control Specialist', kw: 'Pest Control', icon: 'bug', accent: '#16a34a', emergency: false,
     headline: 'Pest-free home, safe for your family and pets',
     sub: 'Treatment for cockroaches, ants, termites, bed bugs, rats and mosquitoes, with follow-up until the problem is solved.',
     photos: ['1763026227930-ec2c91d4e7f2', '1581578731548-c64695cc6952', '1581578017093-cd30fce4eeb7', '1747659629851-a92bd71149f6', '1581578731567-c884e2816aaa', '1786311670104-59fe810bb469'],

@@ -1,6 +1,7 @@
 (function () {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const app = document.getElementById('app');
+  if (!window.SG_NICHES) return;
 
   async function start() {
     let q = new URLSearchParams(location.search);
@@ -21,7 +22,7 @@
     app.innerHTML = '<div class="boot nf"><h1>Page not found</h1><p>This link is not active. Please check the address.</p></div>';
   }
 
-  function render(q) {
+  function build(q, pageUrl) {
     const get = (k, d = '') => (q.get(k) || d).trim();
     const nicheKey = get('s', 'plumbing').toLowerCase();
     const N = window.SG_NICHES[nicheKey] || window.SG_NICHES.plumbing;
@@ -51,18 +52,16 @@
     const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
 
     /* SEO */
-    document.title = `${name} | ${N.trade} in ${locLong} | Free Quotes`;
-    document.querySelector('meta[name=description]').setAttribute('content', `${name}: ${N.trade.toLowerCase()} in ${locLong}. ${N.sub}`.slice(0, 158));
-    document.documentElement.style.setProperty('--a', N.accent);
-    [{
-      '@context': 'https://schema.org', '@type': 'LocalBusiness', name, description: N.sub, telephone: phone.length === 8 ? '+65' + phone : phone, url: location.href.split('?')[0],
+    const title = `${name} | ${N.trade} in ${locLong} | Free Quotes`;
+    const desc = `${name}: ${N.trade.toLowerCase()} in ${locLong}. ${N.sub}`.slice(0, 158);
+    const ld = [{
+      '@context': 'https://schema.org', '@type': 'LocalBusiness', name, description: N.sub, telephone: phone.length === 8 ? '+65' + phone : phone, url: pageUrl || undefined,
       address: { '@type': 'PostalAddress', streetAddress: address, addressLocality: town || 'Singapore', addressCountry: 'SG' },
       areaServed: nearby.slice(0, 15).map(t => ({ '@type': 'Place', name: t + ', Singapore' })), openingHours: hours, image: P(ph[0], 1200),
       ...(email ? { email } : {}),
       ...(rating ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: rating, reviewCount: reviews || '1' } } : {}),
       hasOfferCatalog: { '@type': 'OfferCatalog', name: `${N.label} services`, itemListElement: N.services.map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s[1], areaServed: locLong } })) },
-    }, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: N.faqs.map(f => ({ '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } })) }]
-      .forEach(o => { const s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(o); document.head.appendChild(s); });
+    }, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: N.faqs.map(f => ({ '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } })) }];
 
     const stats = [
       rating ? [`${rating}<small>★</small>`, reviews ? `${reviews} Google reviews` : 'Google rating'] : ['S$0', 'Quote and inspection call'],
@@ -83,7 +82,7 @@
       ['circle-check', 'Pay when happy', 'Check the work first, then pay by PayNow or cash.'],
     ];
 
-    app.innerHTML = `
+    const html = `
     <div class="util"><div class="wrap">
       <a href="${telHref}">${ic('phone')} ${esc(prettyPhone)}</a>
       <span class="hm">${ic('map-pin')} ${esc(locLong)}</span>
@@ -104,7 +103,7 @@
         <div class="hc">
           <nav class="crumb" aria-label="Breadcrumb"><a href="#top">Home</a> ${ic('chevron-right')} <span>${esc(loc)} ${esc(N.trade)}</span></nav>
           ${eb(N.emergency ? 'zap' : N.icon, N.emergency ? `Fast ${esc(N.label)} response` : `Trusted ${esc(N.label)} in ${esc(loc)}`)}
-          <h1>${esc(N.trade)} in <span>${esc(locLong)}</span></h1>
+          <h1 class="${(N.kw || N.trade).length > 13 ? 'lg' : ''}"><span class="k">${esc(N.kw || N.trade)}</span> <span class="l">in ${esc(locLong)}</span></h1>
           <p class="tag">${esc(tagline)}</p>
           <p class="lead">${esc(N.sub)}</p>
           <div class="cta">
@@ -218,14 +217,31 @@
     <a class="fwa" href="${waLink()}" target="_blank" rel="noopener" aria-label="WhatsApp ${esc(name)}">${ic('message-circle')}</a>
     <div class="mbar"><a href="${telHref}">${ic('phone')} Call</a><a class="w" href="${waLink()}" target="_blank" rel="noopener">${ic('message-circle')} WhatsApp Quote</a></div>`;
 
+    return { title, desc, ld, html, accent: N.accent, name, waNum, slugName: name };
+  }
+
+  function render(q) {
+    const P = build(q, location.href.split('?')[0]);
+    document.title = P.title;
+    document.querySelector('meta[name=description]').setAttribute('content', P.desc);
+    document.documentElement.style.setProperty('--a', P.accent);
+    P.ld.forEach(o => { const s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(o); document.head.appendChild(s); });
+    app.innerHTML = P.html;
     if (window.lucide) window.lucide.createIcons();
-    document.getElementById('quote').addEventListener('submit', e => {
+    bindQuote(document, P.name, P.waNum);
+  }
+
+  function bindQuote(root, name, waNum) {
+    const f0 = root.getElementById ? root.getElementById('quote') : root.querySelector('#quote');
+    if (!f0) return;
+    f0.addEventListener('submit', e => {
       e.preventDefault();
       const f = new FormData(e.target);
       const lines = [`Hi ${name}, I would like a free quote.`, `Name: ${f.get('nm')}`, `Phone: ${f.get('ph')}`, `Service: ${f.get('sv')}`, f.get('ar') ? `Area: ${f.get('ar')}` : '', `When: ${f.get('wh')}`, f.get('dt') ? `Details: ${f.get('dt')}` : ''].filter(Boolean);
-      window.open(waLink(lines.join('\n')), '_blank', 'noopener');
+      window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
     });
   }
 
-  start();
+  window.SGPage = { build };
+  if (!window.SG_NO_AUTORUN) start();
 })();

@@ -32,7 +32,11 @@ details.more{border-top:1px solid var(--line);margin-top:6px;padding-top:12px}de
 .frame iframe{border:0;border-radius:10px;background:#fff;width:100%;height:100%;transition:width .3s}.frame.m iframe{width:390px}
 .hist{margin-top:18px}.hist h3{font-size:13px;color:var(--mute);margin:0 0 8px}.hi{display:flex;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}.hi b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hi em{font-style:normal;color:var(--mute);font-size:12px}.hi a,.hi button{all:unset;cursor:pointer;color:var(--a);font-weight:700;font-size:12.5px}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;font-weight:600;transition:transform .25s;z-index:9}.toast.on{transform:translateX(-50%)}
-#bulk,#samples{display:none}body.t-bulk #single,body.t-samples #single{display:none}body.t-bulk #bulk,body.t-samples #samples{display:block}body.t-bulk main,body.t-samples main{grid-template-columns:1fr}body.t-bulk .prev,body.t-samples .prev{display:none}
+#bulk,#samples,#wpPane{display:none}body.t-bulk #single,body.t-samples #single,body.t-wp #single{display:none}body.t-bulk #bulk,body.t-samples #samples,body.t-wp #wpPane{display:block}body.t-bulk main,body.t-samples main,body.t-wp main{grid-template-columns:1fr}body.t-bulk .prev,body.t-samples .prev,body.t-wp .prev{display:none}
+.wpdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#64748b;margin-left:4px;vertical-align:middle}.wpdot.on{background:#22c55e}
+.msg{margin-top:12px;padding:12px 14px;border-radius:11px;font-size:13.5px;font-weight:600}.msg.ok{background:#dcfce7;color:#166534}.msg.bad{background:#fee2e2;color:#991b1b}.msg:empty{display:none}
+.chkrow{display:flex;gap:8px;align-items:center;font-size:13.5px;font-weight:600;margin:4px 0 12px}.chkrow input{width:auto;margin:0}
+#wpPane{max-width:640px}.hint{font-size:12.5px;color:var(--mute);font-weight:500;margin-top:5px}.wpl{margin-top:10px;font-size:13px}.wpl a{color:var(--a);font-weight:700;word-break:break-all}
 table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--mute)}td a{color:var(--a);font-weight:600;word-break:break-all}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.smp{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}.smp .im{height:130px;background-size:cover;background-position:center}.smp div.t{padding:12px 14px;display:flex;justify-content:space-between;align-items:center}.smp b{font-size:14.5px}.smp a{color:var(--a);font-weight:700;font-size:13px}
 @media(max-width:1000px){main{grid-template-columns:1fr}.prev{position:static}.frame{height:70vh}}
@@ -41,7 +45,7 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:14px}th,td
 <body>
 <header class="top"><div class="in">
   <span class="mk">SG</span><div><h1>SG Landing Engine</h1><p>Singapore home services · name, phone, address do, landing page lo</p></div>
-  <nav class="tabs" aria-label="Mode"><button id="tab-single" class="on" data-t="single">Single page</button><button id="tab-bulk" data-t="bulk">Bulk (CSV)</button><button id="tab-samples" data-t="samples">16 niches</button></nav>
+  <nav class="tabs" aria-label="Mode"><button id="tab-single" class="on" data-t="single">Single page</button><button id="tab-bulk" data-t="bulk">Bulk (CSV)</button><button id="tab-samples" data-t="samples">16 niches</button><button id="tab-wp" data-t="wp">WordPress <span class="wpdot" id="wpDot"></span></button></nav>
 </div></header>
 
 <main>
@@ -70,6 +74,7 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:14px}th,td
         <label for="email">Email<input id="email" name="e" type="email" placeholder="hello@business.sg"></label>
         <label for="headline">Custom headline<input id="headline" name="hl" placeholder="Leave empty for the niche default"></label>
       </details>
+      <label class="chkrow" id="autoWpRow" style="display:none"><input type="checkbox" id="autoWp" checked> Also publish on my WordPress site</label>
       <button class="btn p" id="generate" type="submit">Generate page</button>
     </form>
     <div class="out" id="out">
@@ -78,7 +83,9 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:14px}th,td
         <button class="btn s" id="copyLink" type="button">Copy link</button>
         <a class="btn s" id="openLink" target="_blank" rel="noopener">Open page</a>
         <button class="btn g" id="copyPitch" type="button" style="grid-column:span 2">Copy WhatsApp pitch message</button>
+        <button class="btn s" id="pubWp" type="button" style="grid-column:span 2;display:none">Publish to WordPress</button>
       </div>
+      <div class="wpl" id="wpLine"></div>
     </div>
     <div class="hist" id="hist"></div>
   </section>
@@ -92,8 +99,22 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:14px}th,td
     <h2>Bulk pages from CSV</h2>
     <p class="sub">Har line par: <b>name, niche, phone, address</b> (optional 5th: area). Niche ke liye naam likhein, jaise Plumbing, Aircon, Pest Control. Pehli line header ho to bhi chalega.</p>
     <textarea id="csv" rows="8" placeholder="Ace Plumbing, Plumbing, 91234567, 10 Ubi Crescent Singapore 408564&#10;CoolBreeze Aircon, Aircon, 98765432, Blk 123 Tampines St 11, Tampines"></textarea>
-    <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><button class="btn p" style="width:auto" id="bulkGo" type="button">Generate all</button><button class="btn s" id="bulkCopy" type="button">Copy all links</button><button class="btn s" id="bulkDl" type="button">Download CSV</button></div>
+    <label class="chkrow" id="bulkWpRow" style="display:none;margin-top:12px"><input type="checkbox" id="bulkWp" checked> Also publish all on my WordPress site</label><div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><button class="btn p" style="width:auto" id="bulkGo" type="button">Generate all</button><button class="btn s" id="bulkCopy" type="button">Copy all links</button><button class="btn s" id="bulkDl" type="button">Download CSV</button></div>
     <div id="bulkOut"></div>
+  </section>
+
+  <section class="pane" id="wpPane">
+    <h2>WordPress connection</h2>
+    <p class="sub">Connect karne ke baad har page aap ki WordPress site par bhi ban jayega, jaise <b>yoursite.com/business-name</b>.</p>
+    <form id="wpForm" autocomplete="off">
+      <label for="wpUrl">WordPress site URL<input id="wpUrl" placeholder="https://brandgators.online"></label>
+      <label for="wpUser">WordPress username<input id="wpUser" placeholder="admin"></label>
+      <label for="wpPass">Application Password<input id="wpPass" type="password" placeholder="xxxx xxxx xxxx xxxx xxxx xxxx"><span class="hint">WP Admin → Users → Profile → Application Passwords se banayein. Normal login password yahan nahi chalta.</span></label>
+      <label for="wpTpl">Page template (optional)<input id="wpTpl" placeholder="e.g. elementor_canvas"><span class="hint">Agar theme ka header/footer hatana ho to blank template ka naam likhein (jaise Elementor ka "elementor_canvas"). Pata na ho to khaali chhorein.</span></label>
+      <label class="chkrow"><input type="checkbox" id="wpRemember" checked> Is browser mein yaad rakhein</label>
+      <button class="btn p" id="wpConnect" type="submit">Connect &amp; save</button>
+    </form>
+    <div class="msg" id="wpMsg"></div>
   </section>
 
   <section class="pane" id="samples">
@@ -104,8 +125,12 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:14px}th,td
 </main>
 <div class="toast" id="toast"></div>
 
-<script src="assets/niches.js?v=3"></script>
-<script src="assets/store.js?v=3"></script>
+<script src="assets/niches.js?v=4"></script>
+<script src="assets/store.js?v=4"></script>
+<script src="assets/lucide.min.js"></script>
+<script>window.SG_NO_AUTORUN = true;</script>
+<script src="assets/site.js?v=4"></script>
+<script src="assets/wp.js?v=5"></script>
 <script>
 (function(){
   const N = window.SG_NICHES, T = window.SG_TOWNS;
@@ -128,7 +153,10 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:14px}th,td
   const preview = () => { clearTimeout(timer); timer = setTimeout(() => { const o = formObj(); if (!o.n) o.n = 'Your Business Name'; if (!o.p) o.p = '91234567'; $('preview').src = build(o); }, 350); };
   $('f').addEventListener('input', preview);
 
-  const saveClean = async o => { const long = build(o); const r = await window.SGStore.save(Object.fromEntries(Object.entries(o).filter(([, v]) => String(v || '').trim())), long); return r.slug ? { link: root + r.slug, ok: true, status: r.status } : { link: long, ok: false }; };
+  const saveClean = async o => { const long = build(o); const r = await window.SGStore.save(Object.fromEntries(Object.entries(o).filter(([, v]) => String(v || '').trim())), long); return r.slug ? { link: root + r.slug, ok: true, status: r.status, slug: r.slug } : { link: long, ok: false, slug: window.SGStore.slugify(o.n) }; };
+  let lastO = null, lastSlug = '';
+  const clean = o => Object.fromEntries(Object.entries(o).filter(([, v]) => String(v || '').trim()));
+  async function pubOne(o, slug) { $('wpLine').innerHTML = 'WordPress par publish ho raha hai…'; const r = await window.SGWP.publish(clean(o), slug); $('wpLine').innerHTML = r.ok ? `WordPress: <a href="${r.link}" target="_blank" rel="noopener">${r.link}</a>` : `<span style="color:#e11d48">WordPress: ${r.msg}</span>`; if (r.ok) { current = r.link; $('pageLink').textContent = current; $('openLink').href = current; const h = store.get(); h.unshift({ name: o.n, niche: N[o.s].label, link: r.link, at: new Date().toISOString() }); store.set(h); renderHist(); } return r; }
   $('f').addEventListener('submit', async e => {
     e.preventDefault();
     const o = formObj(); const btn = $('generate'); btn.textContent = 'Saving link…'; btn.style.opacity = .7; btn.disabled = true;
@@ -137,7 +165,14 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:14px}th,td
     $('pageLink').textContent = current; $('openLink').href = current; $('out').classList.add('on'); $('preview').src = build(o);
     const h = store.get().filter(x => x.link !== current); h.unshift({ name: o.n, niche: N[o.s].label, link: current, at: new Date().toISOString() }); store.set(h); renderHist();
     toast(r.ok ? (r.status === 'renamed' ? 'Name already used, link ends with a number' : 'Clean link ready') : 'Could not save, long link given instead');
+    lastO = o; lastSlug = r.slug; $('wpLine').innerHTML = '';
+    $('pubWp').style.display = window.SGWP.ok ? '' : 'none';
+    if (window.SGWP.ok && $('autoWp').checked) await pubOne(o, r.slug);
   });
+  $('pubWp').onclick = () => lastO && pubOne(lastO, lastSlug);
+  const wpUi = ok => { $('wpDot').classList.toggle('on', ok); $('autoWpRow').style.display = ok ? '' : 'none'; $('bulkWpRow').style.display = ok ? '' : 'none'; };
+  $('wpForm').addEventListener('submit', async e => { e.preventDefault(); const b = $('wpConnect'); b.textContent = 'Checking…'; b.disabled = true; const r = await window.SGWP.connect($('wpUrl').value, $('wpUser').value, $('wpPass').value, $('wpTpl').value, $('wpRemember').checked); b.textContent = 'Connect & save'; b.disabled = false; $('wpMsg').className = 'msg ' + (r.ok ? 'ok' : 'bad'); $('wpMsg').textContent = r.msg; wpUi(r.ok); });
+  { const s = window.SGWP.saved(); if (s) { $('wpUrl').value = s.url; $('wpUser').value = s.user; $('wpPass').value = s.pass; $('wpTpl').value = s.template || ''; window.SGWP.connect(s.url, s.user, s.pass, s.template, true).then(r => { $('wpMsg').className = 'msg ' + (r.ok ? 'ok' : 'bad'); $('wpMsg').textContent = r.msg; wpUi(r.ok); }); } }
   $('copyLink').onclick = () => copy(current);
   $('copyPitch').onclick = () => copy(pitch(formObj(), current));
 
@@ -157,9 +192,10 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:14px}th,td
       const s = findNiche(nc); rows.push({ n, niche: nc, s, p, a, link: s && n && p ? build({ n, s, p, a, t: T.find(x => x.toLowerCase() === (t || '').toLowerCase()) || '' }) : '' });
     });
     const go = $('bulkGo'); go.disabled = true;
-    for (let i = 0; i < rows.length; i++) { const r = rows[i]; if (!r.link) continue; go.textContent = `Saving ${i + 1} of ${rows.length}…`; const o = Object.fromEntries(new URL(r.link).searchParams.entries()); const res = await saveClean(o); r.link = res.link; }
+    for (let i = 0; i < rows.length; i++) { const r = rows[i]; if (!r.link) continue; go.textContent = `Saving ${i + 1} of ${rows.length}…`; const o = Object.fromEntries(new URL(r.link).searchParams.entries()); const res = await saveClean(o); r.link = res.link; r.o = o; r.slug = res.slug; }
+    if (window.SGWP.ok && $('bulkWp').checked) { for (let i = 0; i < rows.length; i++) { const r = rows[i]; if (!r.o) continue; go.textContent = `WordPress ${i + 1} of ${rows.length}…`; const w = await window.SGWP.publish(clean(r.o), r.slug); r.wp = w.ok ? w.link : 'Error: ' + w.msg; if (w.ok) r.link = w.link; await new Promise(t => setTimeout(t, 1500)); } }
     go.textContent = 'Generate all'; go.disabled = false;
-    $('bulkOut').innerHTML = `<table><thead><tr><th>Business</th><th>Niche</th><th>Phone</th><th>Link</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r.n || ''}</td><td>${r.s ? N[r.s].label : `<span style="color:#e11d48">Unknown: ${r.niche || ''}</span>`}</td><td>${r.p || ''}</td><td>${r.link ? `<a href="${r.link}" target="_blank" rel="noopener">${r.link}</a>` : '<span style="color:#e11d48">Missing name, niche or phone</span>'}</td></tr>`).join('')}</tbody></table>`;
+    $('bulkOut').innerHTML = `<table><thead><tr><th>Business</th><th>Niche</th><th>Phone</th><th>Link</th><th>WordPress</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r.n || ''}</td><td>${r.s ? N[r.s].label : `<span style="color:#e11d48">Unknown: ${r.niche || ''}</span>`}</td><td>${r.p || ''}</td><td>${r.link ? `<a href="${r.link}" target="_blank" rel="noopener">${r.link}</a>` : '<span style="color:#e11d48">Missing name, niche or phone</span>'}</td><td>${r.wp ? (r.wp.startsWith('Error') ? `<span style="color:#e11d48">${r.wp}</span>` : 'Published') : '—'}</td></tr>`).join('')}</tbody></table>`;
     toast(rows.filter(r => r.link).length + ' pages ready');
   };
   $('bulkCopy').onclick = () => copy(rows.filter(r => r.link).map(r => `${r.n}: ${r.link}`).join('\n'));
