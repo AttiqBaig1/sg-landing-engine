@@ -60,12 +60,13 @@
 
   async function buildContent(params, pageUrl) {
     const P = window.SGPage.build(new URLSearchParams(params), pageUrl);
-    const v = 'v=6';
-    const script = `<script>(function(){var f=document.querySelector('#sgl-root #quote');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f),g=function(k){return d.get(k)||''};var l=['Hi '+${JSON.stringify(P.name)}+', I would like a free quote.','Name: '+g('nm'),'Phone: '+g('ph'),'Service: '+g('sv'),g('ar')?'Area: '+g('ar'):'','When: '+g('wh'),g('dt')?'Details: '+g('dt'):''].filter(Boolean);window.open('https://wa.me/${P.waNum}?text='+encodeURIComponent(l.join('\\n')),'_blank','noopener')});})();<\/script>`;
-    const icons = `<script src="${GH}assets/lucide.min.js"><\/script><script>window.lucide&&lucide.createIcons();<\/script>`;
-    const ld = P.ld.map(o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}<\/script>`).join('');
+    const v = 'v=7';
+    const esc = t => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+    const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(P.ld))));
     const head = `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="${GH}assets/wp.css?${v}">`;
-    const body = `<div id="sgl-root" class="sgl-site" style="--a:${P.accent}">${head}${P.html}${ld}${icons}${script}</div>`;
+    const tail = `<script src="${GH}assets/lucide.min.js"><\/script><script src="${GH}assets/wp-run.js?${v}"><\/script>`;
+    let html = P.html.replace(/\[/g, '&#91;').replace(/\]/g, '&#93;');
+    const body = `<div id="sgl-root" class="sgl-site" style="--a:${P.accent}" data-name="${esc(P.name)}" data-wa="${esc(P.waNum)}" data-ld="${b64}">${head}${html}${tail}</div>`;
     return { title: P.name, desc: P.desc, content: `<!-- wp:html -->\n${body}\n<!-- /wp:html -->` };
   }
 
