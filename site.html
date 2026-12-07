@@ -5,15 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Loading…</title>
 <meta name="description" content="">
+<meta name="theme-color" content="#08090c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=2">
+<script>
+/* Works at /site.html and at /<repo>/<business-slug> (served by 404.html). */
+(function(){var p=location.pathname.replace(/\/+$/,'');var root=p.slice(0,p.lastIndexOf('/')+1);var v='?v=3';
+document.write('<link rel="stylesheet" href="'+root+'assets/site.css'+v+'">');
+window.SG_ASSETS=[root+'assets/lucide.min.js',root+'assets/niches.js'+v,root+'assets/store.js'+v,root+'assets/site.js'+v];})();
+</script>
 </head>
 <body>
-<div id="app"></div>
-<script src="assets/lucide.min.js"></script>
-<script src="assets/niches.js?v=2"></script>
-<script src="assets/site.js?v=2"></script>
+<div id="app"><div class="boot"><span></span></div></div>
+<script>window.SG_ASSETS.forEach(function(s){document.write('<script src="'+s+'"><\/script>')});</script>
 </body>
 </html>

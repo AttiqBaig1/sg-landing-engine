@@ -104,11 +104,13 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:14px}th,td
 </main>
 <div class="toast" id="toast"></div>
 
-<script src="assets/niches.js?v=2"></script>
+<script src="assets/niches.js?v=3"></script>
+<script src="assets/store.js?v=3"></script>
 <script>
 (function(){
   const N = window.SG_NICHES, T = window.SG_TOWNS;
-  const base = location.href.replace(/[?#].*$/, '').replace(/index\.html$/, '').replace(/\/?$/, '/') + 'site.html';
+  const root = location.href.replace(/[?#].*$/, '').replace(/index\.html$/, '').replace(/\/?$/, '/');
+  const base = root + 'site.html';
   const $ = id => document.getElementById(id);
   const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1800); };
   const copy = async txt => { try { await navigator.clipboard.writeText(txt); } catch (e) { const a = document.createElement('textarea'); a.value = txt; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); } toast('Copied'); };
@@ -126,12 +128,15 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:14px}th,td
   const preview = () => { clearTimeout(timer); timer = setTimeout(() => { const o = formObj(); if (!o.n) o.n = 'Your Business Name'; if (!o.p) o.p = '91234567'; $('preview').src = build(o); }, 350); };
   $('f').addEventListener('input', preview);
 
-  $('f').addEventListener('submit', e => {
+  const saveClean = async o => { const long = build(o); const r = await window.SGStore.save(Object.fromEntries(Object.entries(o).filter(([, v]) => String(v || '').trim())), long); return r.slug ? { link: root + r.slug, ok: true, status: r.status } : { link: long, ok: false }; };
+  $('f').addEventListener('submit', async e => {
     e.preventDefault();
-    const o = formObj(); current = build(o);
-    $('pageLink').textContent = current; $('openLink').href = current; $('out').classList.add('on'); $('preview').src = current;
+    const o = formObj(); const btn = $('generate'); btn.textContent = 'Saving link…'; btn.style.opacity = .7; btn.disabled = true;
+    const r = await saveClean(o); current = r.link;
+    btn.textContent = 'Generate page'; btn.style.opacity = 1; btn.disabled = false;
+    $('pageLink').textContent = current; $('openLink').href = current; $('out').classList.add('on'); $('preview').src = build(o);
     const h = store.get().filter(x => x.link !== current); h.unshift({ name: o.n, niche: N[o.s].label, link: current, at: new Date().toISOString() }); store.set(h); renderHist();
-    toast('Page ready');
+    toast(r.ok ? (r.status === 'renamed' ? 'Name already used, link ends with a number' : 'Clean link ready') : 'Could not save, long link given instead');
   });
   $('copyLink').onclick = () => copy(current);
   $('copyPitch').onclick = () => copy(pitch(formObj(), current));
@@ -145,12 +150,15 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:14px}th,td
 
   let rows = [];
   const parseLine = l => { const out = []; let cur = '', qd = false; for (const ch of l) { if (ch === '"') qd = !qd; else if (ch === ',' && !qd) { out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out.map(s => s.trim()); };
-  $('bulkGo').onclick = () => {
+  $('bulkGo').onclick = async () => {
     rows = [];
     $('csv').value.split(/\r?\n/).filter(l => l.trim()).forEach(l => {
       const [n, nc, p, a, t] = parseLine(l); if (/^name$/i.test(n)) return;
       const s = findNiche(nc); rows.push({ n, niche: nc, s, p, a, link: s && n && p ? build({ n, s, p, a, t: T.find(x => x.toLowerCase() === (t || '').toLowerCase()) || '' }) : '' });
     });
+    const go = $('bulkGo'); go.disabled = true;
+    for (let i = 0; i < rows.length; i++) { const r = rows[i]; if (!r.link) continue; go.textContent = `Saving ${i + 1} of ${rows.length}…`; const o = Object.fromEntries(new URL(r.link).searchParams.entries()); const res = await saveClean(o); r.link = res.link; }
+    go.textContent = 'Generate all'; go.disabled = false;
     $('bulkOut').innerHTML = `<table><thead><tr><th>Business</th><th>Niche</th><th>Phone</th><th>Link</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r.n || ''}</td><td>${r.s ? N[r.s].label : `<span style="color:#e11d48">Unknown: ${r.niche || ''}</span>`}</td><td>${r.p || ''}</td><td>${r.link ? `<a href="${r.link}" target="_blank" rel="noopener">${r.link}</a>` : '<span style="color:#e11d48">Missing name, niche or phone</span>'}</td></tr>`).join('')}</tbody></table>`;
     toast(rows.filter(r => r.link).length + ' pages ready');
   };
