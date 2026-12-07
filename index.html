@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SG Landing Engine · Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--a:#e11d48;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--bg:#f1f5f9}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+h1,h2{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;margin:0}
+.top{background:var(--ink);color:#fff}.top .in{max-width:1500px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:14px}
+.mk{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#ef4444,#e11d48);display:grid;place-items:center;font:800 15px 'Plus Jakarta Sans'}
+.top h1{font-size:19px}.top p{margin:0;font-size:13px;color:#94a3b8}
+.tabs{margin-left:auto;display:flex;gap:6px;background:rgba(255,255,255,.08);padding:4px;border-radius:12px}.tabs button{all:unset;cursor:pointer;padding:8px 16px;border-radius:9px;font-weight:600;font-size:14px;color:#cbd5e1}.tabs button.on{background:#fff;color:var(--ink)}
+main{max-width:1500px;margin:0 auto;padding:24px;display:grid;grid-template-columns:420px 1fr;gap:24px;align-items:start}
+.pane{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.pane h2{font-size:18px;margin-bottom:4px}.pane .sub{color:var(--mute);font-size:13.5px;margin:0 0 18px}
+label{display:block;font-size:13px;font-weight:700;color:#334155;margin-bottom:12px}
+input,select,textarea{display:block;margin-top:6px;font:inherit;font-size:14.5px;padding:11px 12px;border:1.5px solid var(--line);border-radius:11px;background:#f8fafc;width:100%}input:focus,select:focus,textarea:focus{outline:0;border-color:var(--a);background:#fff}
+.req{color:var(--a)}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+details.more{border-top:1px solid var(--line);margin-top:6px;padding-top:12px}details.more summary{cursor:pointer;font-weight:700;font-size:13.5px;color:var(--mute);margin-bottom:12px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:11px;font-weight:700;font-size:14.5px;text-align:center}
+.btn.p{background:var(--a);color:#fff;width:100%;padding:14px}.btn.s{background:#f1f5f9;color:var(--ink);border:1px solid var(--line)}.btn.g{background:#16a34a;color:#fff}
+.out{margin-top:16px;padding:14px;border-radius:14px;background:#f8fafc;border:1px dashed #cbd5e1;display:none}.out.on{display:block}
+.link{font-size:12.5px;word-break:break-all;color:#0f172a;background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 10px;margin-bottom:10px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.prev{position:sticky;top:20px}.ph{display:flex;align-items:center;gap:10px;margin-bottom:12px}.ph h2{font-size:16px}.dev{margin-left:auto;display:flex;gap:4px;background:#f1f5f9;padding:4px;border-radius:10px}.dev button{all:unset;cursor:pointer;padding:6px 12px;border-radius:7px;font-size:13px;font-weight:600;color:var(--mute)}.dev button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.frame{background:#e2e8f0;border-radius:16px;padding:12px;display:flex;justify-content:center;height:calc(100vh - 150px);min-height:600px}
+.frame iframe{border:0;border-radius:10px;background:#fff;width:100%;height:100%;transition:width .3s}.frame.m iframe{width:390px}
+.hist{margin-top:18px}.hist h3{font-size:13px;color:var(--mute);margin:0 0 8px}.hi{display:flex;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}.hi b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hi em{font-style:normal;color:var(--mute);font-size:12px}.hi a,.hi button{all:unset;cursor:pointer;color:var(--a);font-weight:700;font-size:12.5px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;font-weight:600;transition:transform .25s;z-index:9}.toast.on{transform:translateX(-50%)}
+#bulk,#samples{display:none}body.t-bulk #single,body.t-samples #single{display:none}body.t-bulk #bulk,body.t-samples #samples{display:block}body.t-bulk main,body.t-samples main{grid-template-columns:1fr}body.t-bulk .prev,body.t-samples .prev{display:none}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--mute)}td a{color:var(--a);font-weight:600;word-break:break-all}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.smp{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}.smp .im{height:130px;background-size:cover;background-position:center}.smp div.t{padding:12px 14px;display:flex;justify-content:space-between;align-items:center}.smp b{font-size:14.5px}.smp a{color:var(--a);font-weight:700;font-size:13px}
+@media(max-width:1000px){main{grid-template-columns:1fr}.prev{position:static}.frame{height:70vh}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <span class="mk">SG</span><div><h1>SG Landing Engine</h1><p>Singapore home services · name, phone, address do, landing page lo</p></div>
+  <nav class="tabs" aria-label="Mode"><button id="tab-single" class="on" data-t="single">Single page</button><button id="tab-bulk" data-t="bulk">Bulk (CSV)</button><button id="tab-samples" data-t="samples">16 niches</button></nav>
+</div></header>
+
+<main>
+  <section class="pane" id="single">
+    <h2>New landing page</h2>
+    <p class="sub">Required fields bharein, phir "Generate page" dabayein.</p>
+    <form id="f" autocomplete="off">
+      <label for="bizName">Business name <span class="req">*</span><input id="bizName" name="n" required placeholder="e.g. Ace Plumbing Services"></label>
+      <label for="niche">Niche <span class="req">*</span><select id="niche" name="s" required></select></label>
+      <div class="row">
+        <label for="phone">Phone <span class="req">*</span><input id="phone" name="p" required placeholder="9123 4567" inputmode="tel"></label>
+        <label for="area">Area (town)<select id="area" name="t"><option value="">Not set</option></select></label>
+      </div>
+      <label for="address">Address <span class="req">*</span><input id="address" name="a" required placeholder="e.g. 10 Ubi Crescent, #01-23, Singapore 408564"></label>
+      <details class="more"><summary>Optional details</summary>
+        <div class="row">
+          <label for="whatsapp">WhatsApp (if different)<input id="whatsapp" name="w" placeholder="Same as phone"></label>
+          <label for="years">Years in business<input id="years" name="y" inputmode="numeric" placeholder="e.g. 10"></label>
+        </div>
+        <div class="row">
+          <label for="rating">Google rating<input id="rating" name="r" inputmode="decimal" placeholder="e.g. 4.9"></label>
+          <label for="reviews">Google review count<input id="reviews" name="rc" inputmode="numeric" placeholder="e.g. 120"></label>
+        </div>
+        <label for="licence">Licence or registration<input id="licence" name="l" placeholder="e.g. PUB Licensed Plumber"></label>
+        <label for="hours">Opening hours<input id="hours" name="h" placeholder="Mon to Sun, 8am to 9pm"></label>
+        <label for="email">Email<input id="email" name="e" type="email" placeholder="hello@business.sg"></label>
+        <label for="headline">Custom headline<input id="headline" name="hl" placeholder="Leave empty for the niche default"></label>
+      </details>
+      <button class="btn p" id="generate" type="submit">Generate page</button>
+    </form>
+    <div class="out" id="out">
+      <div class="link" id="pageLink"></div>
+      <div class="acts">
+        <button class="btn s" id="copyLink" type="button">Copy link</button>
+        <a class="btn s" id="openLink" target="_blank" rel="noopener">Open page</a>
+        <button class="btn g" id="copyPitch" type="button" style="grid-column:span 2">Copy WhatsApp pitch message</button>
+      </div>
+    </div>
+    <div class="hist" id="hist"></div>
+  </section>
+
+  <section class="pane prev" id="previewPane">
+    <div class="ph"><h2>Live preview</h2><div class="dev"><button class="on" data-d="d" type="button">Desktop</button><button data-d="m" type="button">Mobile</button></div></div>
+    <div class="frame" id="frame"><iframe id="preview" title="Preview"></iframe></div>
+  </section>
+
+  <section class="pane" id="bulk">
+    <h2>Bulk pages from CSV</h2>
+    <p class="sub">Har line par: <b>name, niche, phone, address</b> (optional 5th: area). Niche ke liye naam likhein, jaise Plumbing, Aircon, Pest Control. Pehli line header ho to bhi chalega.</p>
+    <textarea id="csv" rows="8" placeholder="Ace Plumbing, Plumbing, 91234567, 10 Ubi Crescent Singapore 408564&#10;CoolBreeze Aircon, Aircon, 98765432, Blk 123 Tampines St 11, Tampines"></textarea>
+    <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><button class="btn p" style="width:auto" id="bulkGo" type="button">Generate all</button><button class="btn s" id="bulkCopy" type="button">Copy all links</button><button class="btn s" id="bulkDl" type="button">Download CSV</button></div>
+    <div id="bulkOut"></div>
+  </section>
+
+  <section class="pane" id="samples">
+    <h2>16 niches, sample pages</h2>
+    <p class="sub">Har niche ka demo page sample data ke saath.</p>
+    <div class="grid" id="sampleGrid"></div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script src="assets/niches.js"></script>
+<script>
+(function(){
+  const N = window.SG_NICHES, T = window.SG_TOWNS;
+  const base = location.href.replace(/[?#].*$/, '').replace(/index\.html$/, '').replace(/\/?$/, '/') + 'site.html';
+  const $ = id => document.getElementById(id);
+  const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1800); };
+  const copy = async txt => { try { await navigator.clipboard.writeText(txt); } catch (e) { const a = document.createElement('textarea'); a.value = txt; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); } toast('Copied'); };
+  const store = { get(){ try { return JSON.parse(localStorage.getItem('sg_hist') || '[]'); } catch(e){ return []; } }, set(v){ try { localStorage.setItem('sg_hist', JSON.stringify(v.slice(0, 30))); } catch(e){} } };
+
+  $('niche').innerHTML = Object.entries(N).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join('');
+  $('area').innerHTML += T.map(t => `<option>${t}</option>`).join('');
+
+  const findNiche = s => { s = (s || '').toLowerCase().replace(/[^a-z]/g, ''); return Object.keys(N).find(k => k === s || N[k].label.toLowerCase().replace(/[^a-z]/g, '') === s || N[k].label.toLowerCase().replace(/[^a-z]/g, '').startsWith(s) || (s && s.startsWith(k))) || null; };
+  const build = obj => { const q = new URLSearchParams(); Object.entries(obj).forEach(([k, v]) => { v = String(v || '').trim(); if (v) q.set(k, v); }); return base + '?' + q.toString(); };
+  const formObj = () => Object.fromEntries(new FormData($('f')).entries());
+  const pitch = (o, link) => `Hi ${o.n}, I made a free demo website for your ${N[o.s].label.toLowerCase()} business in Singapore. Customers can WhatsApp you for a quote straight from the page:\n\n${link}\n\nTake a look and let me know what you think.`;
+
+  let timer, current = '';
+  const preview = () => { clearTimeout(timer); timer = setTimeout(() => { const o = formObj(); if (!o.n) o.n = 'Your Business Name'; if (!o.p) o.p = '91234567'; $('preview').src = build(o); }, 350); };
+  $('f').addEventListener('input', preview);
+
+  $('f').addEventListener('submit', e => {
+    e.preventDefault();
+    const o = formObj(); current = build(o);
+    $('pageLink').textContent = current; $('openLink').href = current; $('out').classList.add('on'); $('preview').src = current;
+    const h = store.get().filter(x => x.link !== current); h.unshift({ name: o.n, niche: N[o.s].label, link: current, at: new Date().toISOString() }); store.set(h); renderHist();
+    toast('Page ready');
+  });
+  $('copyLink').onclick = () => copy(current);
+  $('copyPitch').onclick = () => copy(pitch(formObj(), current));
+
+  function renderHist(){ const h = store.get(); $('hist').innerHTML = h.length ? '<h3>Recent pages (this browser)</h3>' + h.map((x, i) => `<div class="hi"><b title="${x.name}">${x.name}</b><em>${x.niche}</em><a href="${x.link}" target="_blank" rel="noopener">Open</a><button type="button" data-c="${i}">Copy</button></div>`).join('') : ''; }
+  $('hist').addEventListener('click', e => { const i = e.target.dataset.c; if (i != null) copy(store.get()[i].link); });
+  renderHist();
+
+  document.querySelectorAll('.dev button').forEach(b => b.onclick = () => { document.querySelectorAll('.dev button').forEach(x => x.classList.toggle('on', x === b)); $('frame').classList.toggle('m', b.dataset.d === 'm'); });
+  document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b)); document.body.className = 't-' + b.dataset.t; });
+
+  let rows = [];
+  const parseLine = l => { const out = []; let cur = '', qd = false; for (const ch of l) { if (ch === '"') qd = !qd; else if (ch === ',' && !qd) { out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out.map(s => s.trim()); };
+  $('bulkGo').onclick = () => {
+    rows = [];
+    $('csv').value.split(/\r?\n/).filter(l => l.trim()).forEach(l => {
+      const [n, nc, p, a, t] = parseLine(l); if (/^name$/i.test(n)) return;
+      const s = findNiche(nc); rows.push({ n, niche: nc, s, p, a, link: s && n && p ? build({ n, s, p, a, t: T.find(x => x.toLowerCase() === (t || '').toLowerCase()) || '' }) : '' });
+    });
+    $('bulkOut').innerHTML = `<table><thead><tr><th>Business</th><th>Niche</th><th>Phone</th><th>Link</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r.n || ''}</td><td>${r.s ? N[r.s].label : `<span style="color:#e11d48">Unknown: ${r.niche || ''}</span>`}</td><td>${r.p || ''}</td><td>${r.link ? `<a href="${r.link}" target="_blank" rel="noopener">${r.link}</a>` : '<span style="color:#e11d48">Missing name, niche or phone</span>'}</td></tr>`).join('')}</tbody></table>`;
+    toast(rows.filter(r => r.link).length + ' pages ready');
+  };
+  $('bulkCopy').onclick = () => copy(rows.filter(r => r.link).map(r => `${r.n}: ${r.link}`).join('\n'));
+  $('bulkDl').onclick = () => { const c = 'name,niche,phone,address,link\n' + rows.map(r => [r.n, r.s ? N[r.s].label : r.niche, r.p, r.a, r.link].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')).join('\n'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([c], { type: 'text/csv' })); a.download = 'sg-landing-pages.csv'; a.click(); };
+
+  const samples = { plumbing: 'Ace Plumbing Services', renovation: 'Urban Nest Renovation', aircon: 'CoolBreeze Aircon', carpentry: 'Oakline Carpentry', electrical: 'BrightSpark Electrical', flooring: 'FloorCraft SG', movers: 'SwiftMove Movers', cleaning: 'SparkleHome Cleaning', landscaping: 'GreenLeaf Landscaping', locksmith: 'KeyPro Locksmith', appliance: 'FixIt Appliance Repair', curtains: 'Drape & Co Curtains', handyman: 'HandyPro SG', painting: 'ColourWorks Painting', cctv: 'SafeView CCTV', pest: 'PestAway SG' };
+  $('sampleGrid').innerHTML = Object.entries(N).map(([k, v]) => { const l = build({ n: samples[k], s: k, p: '91234567', a: 'Blk 123 Tampines Street 11, Singapore 521123', t: 'Tampines' }); return `<div class="smp"><div class="im" style="background-image:url('https://images.unsplash.com/photo-${v.photos[0]}?auto=format&fit=crop&w=600&q=70')"></div><div class="t"><b>${v.label}</b><a href="${l}" target="_blank" rel="noopener">Open demo</a></div></div>`; }).join('');
+
+  preview();
+})();
+</script>
+</body>
+</html>
