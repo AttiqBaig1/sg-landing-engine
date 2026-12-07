@@ -279,7 +279,7 @@ window.SG_NICHES = {
     label: 'Painting', trade: 'House Painter', kw: 'House Painting', icon: 'paint-roller', accent: '#e11d48', emergency: false,
     headline: 'Fresh, flawless walls without the mess',
     sub: 'Interior and exterior painting for HDB, condo and landed homes, with furniture covered and floors protected.',
-    photos: ['1751666526244-40239a251eae', '1600054648630-e10e710825f6', '1679018179962-06922435f6bc', '1616697412153-7ad8ac8aa5d9', '1564078516393-cf04bd966897', '1772563214602-3c6434766700'],
+    photos: ['1511822148790-e7b58ba14c72', '1600054648630-e10e710825f6', '1679018179962-06922435f6bc', '1616697412153-7ad8ac8aa5d9', '1564078516393-cf04bd966897', '1772563214602-3c6434766700'],
     services: [
       ['paint-roller', 'Whole home painting', 'Walls and ceilings painted for move-in, resale or a fresh look.', 600],
       ['palette', 'Feature walls', 'Accent colours and special finishes for living rooms and bedrooms.', 150],
