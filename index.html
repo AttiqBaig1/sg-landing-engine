@@ -130,7 +130,7 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:14px}th,td
 <script src="assets/lucide.min.js"></script>
 <script>window.SG_NO_AUTORUN = true;</script>
 <script src="assets/site.js?v=4"></script>
-<script src="assets/wp.js?v=5"></script>
+<script src="assets/wp.js?v=6"></script>
 <script>
 (function(){
   const N = window.SG_NICHES, T = window.SG_TOWNS;
@@ -193,7 +193,7 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:14px}th,td
     });
     const go = $('bulkGo'); go.disabled = true;
     for (let i = 0; i < rows.length; i++) { const r = rows[i]; if (!r.link) continue; go.textContent = `Saving ${i + 1} of ${rows.length}…`; const o = Object.fromEntries(new URL(r.link).searchParams.entries()); const res = await saveClean(o); r.link = res.link; r.o = o; r.slug = res.slug; }
-    if (window.SGWP.ok && $('bulkWp').checked) { for (let i = 0; i < rows.length; i++) { const r = rows[i]; if (!r.o) continue; go.textContent = `WordPress ${i + 1} of ${rows.length}…`; const w = await window.SGWP.publish(clean(r.o), r.slug); r.wp = w.ok ? w.link : 'Error: ' + w.msg; if (w.ok) r.link = w.link; await new Promise(t => setTimeout(t, 1500)); } }
+    if (window.SGWP.ok && $('bulkWp').checked) { for (let i = 0; i < rows.length; i++) { const r = rows[i]; if (!r.o) continue; go.textContent = `WordPress ${i + 1} of ${rows.length}…`; const w = await window.SGWP.publish(clean(r.o), r.slug); r.wp = w.ok ? w.link : 'Error: ' + w.msg; if (w.ok) r.link = w.link; await new Promise(t => setTimeout(t, 4000)); } }
     go.textContent = 'Generate all'; go.disabled = false;
     $('bulkOut').innerHTML = `<table><thead><tr><th>Business</th><th>Niche</th><th>Phone</th><th>Link</th><th>WordPress</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r.n || ''}</td><td>${r.s ? N[r.s].label : `<span style="color:#e11d48">Unknown: ${r.niche || ''}</span>`}</td><td>${r.p || ''}</td><td>${r.link ? `<a href="${r.link}" target="_blank" rel="noopener">${r.link}</a>` : '<span style="color:#e11d48">Missing name, niche or phone</span>'}</td><td>${r.wp ? (r.wp.startsWith('Error') ? `<span style="color:#e11d48">${r.wp}</span>` : 'Published') : '—'}</td></tr>`).join('')}</tbody></table>`;
     toast(rows.filter(r => r.link).length + ' pages ready');

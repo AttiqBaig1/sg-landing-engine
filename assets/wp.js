@@ -51,6 +51,8 @@
     });
   }
 
+  const EXTRA = W => `${W}{width:100vw;max-width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);position:relative}${W} a{text-decoration:none}${W} h1,${W} h2,${W} h3{color:inherit;text-transform:none}${W} .light h1,${W} .light h2,${W} .light h3{color:var(--ink)}${W} ul,${W} ol{margin:0}${W} img:not(.a2){border:0;box-shadow:none;margin:0}${W} p{margin-bottom:0}${W} .hdr{top:0}`;
+  const GH = 'https://attiqbaig1.github.io/sg-landing-engine/';
   async function getCss() {
     if (cssText) return cssText;
     const r = await fetch('assets/site.css?v=' + Date.now()); cssText = await r.text(); return cssText;
@@ -58,13 +60,12 @@
 
   async function buildContent(params, pageUrl) {
     const P = window.SGPage.build(new URLSearchParams(params), pageUrl);
-    const W = '#sgl-root';
-    const css = scopeCss(await getCss(), W) +
-      `${W}{width:100vw;max-width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);position:relative;--a:${P.accent}}${W} a{text-decoration:none}${W} h1,${W} h2,${W} h3{color:inherit;text-transform:none}${W} .light h1,${W} .light h2,${W} .light h3{color:var(--ink)}${W} ul,${W} ol{margin:0}${W} img:not(.a2){border:0;box-shadow:none;margin:0}${W} .hdr{top:0}${W} p{margin-bottom:0}`;
+    const v = 'v=6';
     const script = `<script>(function(){var f=document.querySelector('#sgl-root #quote');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f),g=function(k){return d.get(k)||''};var l=['Hi '+${JSON.stringify(P.name)}+', I would like a free quote.','Name: '+g('nm'),'Phone: '+g('ph'),'Service: '+g('sv'),g('ar')?'Area: '+g('ar'):'','When: '+g('wh'),g('dt')?'Details: '+g('dt'):''].filter(Boolean);window.open('https://wa.me/${P.waNum}?text='+encodeURIComponent(l.join('\\n')),'_blank','noopener')});})();<\/script>`;
+    const icons = `<script src="${GH}assets/lucide.min.js"><\/script><script>window.lucide&&lucide.createIcons();<\/script>`;
     const ld = P.ld.map(o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}<\/script>`).join('');
-    const fonts = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">';
-    const body = `<div id="sgl-root" class="sgl-site">${fonts}<style>${css}</style>${iconsToSvg(P.html)}${ld}${script}</div>`;
+    const head = `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="${GH}assets/wp.css?${v}">`;
+    const body = `<div id="sgl-root" class="sgl-site" style="--a:${P.accent}">${head}${P.html}${ld}${icons}${script}</div>`;
     return { title: P.name, desc: P.desc, content: `<!-- wp:html -->\n${body}\n<!-- /wp:html -->` };
   }
 
@@ -76,7 +77,7 @@
   async function wpFetch(path, opts = {}, query) {
     let last = null;
     for (let a = 0; a < 3; a++) {
-      if (a) await sleep(3000 * a);
+      if (a) await sleep(6000 * a);
       try {
         const r = await fetch(endpoint(path, query), { ...opts, headers: { Authorization: wp.auth, 'Content-Type': 'application/json', ...(opts.headers || {}) } });
         if ([429, 502, 503, 504].includes(r.status) && a < 2) continue;
@@ -131,5 +132,5 @@
   }
 
   const saved = () => { try { return JSON.parse(localStorage.getItem(LS) || 'null'); } catch (e) { return null; } };
-  window.SGWP = { connect, publish, saved, get ok() { return wp.ok; }, get host() { return wp.base.replace(/^https?:\/\//, ''); }, buildContent };
+  window.SGWP = { _scopeCss: scopeCss, _extra: W => EXTRA(W), connect, publish, saved, get ok() { return wp.ok; }, get host() { return wp.base.replace(/^https?:\/\//, ''); }, buildContent };
 })();
