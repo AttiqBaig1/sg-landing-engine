@@ -216,7 +216,7 @@ window.SG_NICHES = {
     label: 'Appliance Repair', trade: 'Appliance Technician', kw: 'Appliance Repair', icon: 'washing-machine', accent: '#4f46e5', emergency: false,
     headline: 'Washer, fridge or oven broken? Fixed at your home',
     sub: 'Same-week repairs for washing machines, dryers, fridges, ovens and hobs from all major brands.',
-    photos: ['1562259929-b4e1fd3aef09', '1709477542162-dc1ca2ff1949', '1484154218962-a197022b5858', '1691729086731-a8f0b124986c', '1587785580224-ff32e30978de', '1764705637770-9fc400e090cb'],
+    photos: ['1709477542162-dc1ca2ff1949', '1484154218962-a197022b5858', '1562259929-b4e1fd3aef09', '1691729086731-a8f0b124986c', '1587785580224-ff32e30978de', '1764705637770-9fc400e090cb'],
     services: [
       ['washing-machine', 'Washing machine repair', 'Not spinning, not draining, leaking or error codes fixed.', 60],
       ['refrigerator', 'Fridge repair', 'Not cooling, ice build-up and noisy compressors.', 70],
